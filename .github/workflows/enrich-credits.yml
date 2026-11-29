@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: film-credit-enrichment
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   enrich:
     runs-on: ubuntu-latest
@@ -25,6 +25,7 @@ jobs:
             if test -f credits-progress.json; then git add credits-progress.json; fi
             if ! git diff --cached --quiet; then
               git commit -m "Checkpoint film credits enrichment"
+              git pull --rebase origin main
               git push origin HEAD:main
             fi
           }
