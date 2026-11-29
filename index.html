@@ -15,16 +15,24 @@ const el=id=>document.getElementById(id);
 const normal=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const titles=films.map(f=>normal(f[0]));
 const genres=[...new Set(films.flatMap(f=>f[4]))].sort();
-const languages=[...new Set(films.map(f=>f[5]).filter(Boolean))].sort();
+const languages=[...new Set(films.map(f=>f[5]).filter(Boolean))].sort((a,b)=>Number(b==='English')-Number(a==='English')||a.localeCompare(b,'en'));
 const years=[...new Set(films.map(f=>f[1]))].sort((a,b)=>b-a);
-for(const [id,values] of [['genre',genres],['language',languages],['year',years]]){
+for(const [id,values] of [['genre',genres],['language',languages]]){
  for(const v of values)el(id).add(new Option(v,v));
- if(id!=='year')el(id).add(new Option('Unconfirmed','?'));
+ el(id).add(new Option('Unconfirmed','?'));
+}
+const decades=[...new Set(years.map(year=>Math.floor(year/10)*10))];
+for(const [label,options] of [['Decades',decades.map(start=>start+'s')],['Individual years',years]]){
+ const group=document.createElement('optgroup');
+ group.label=label;
+ for(const value of options)group.append(new Option(value,value));
+ el('year').append(group);
 }
 let matches=[],page=0;const size=40;
 function update(){
- const q=normal(el('query').value),s=+el('service').value,g=el('genre').value,l=el('language').value,y=+el('year').value,r=el('rating').value,sort=el('sort').value;
- matches=films.filter((f,i)=>titles[i].includes(q)&&(!s||(f[3]&s)===s)&&(!g||(g==='?'?!f[4].length:f[4].includes(g)))&&(!l||(l==='?'?!f[5]:f[5]===l))&&(!y||f[1]===y)&&(r===''||(r==='-1'?f[2]===null:f[2]!==null&&f[2]>=+r)));
+ const q=normal(el('query').value),s=+el('service').value,g=el('genre').value,l=el('language').value,period=el('year').value,r=el('rating').value,sort=el('sort').value;
+ const firstYear=parseInt(period,10),lastYear=period.endsWith('s')?firstYear+9:firstYear;
+ matches=films.filter((f,i)=>titles[i].includes(q)&&(!s||(f[3]&s)===s)&&(!g||(g==='?'?!f[4].length:f[4].includes(g)))&&(!l||(l==='?'?!f[5]:f[5]===l))&&(!period||(f[1]>=firstYear&&f[1]<=lastYear))&&(r===''||(r==='-1'?f[2]===null:f[2]!==null&&f[2]>=+r)));
  if(sort!=='az')matches.sort((a,b)=>sort==='score'?(b[2]??-1)-(a[2]??-1):sort==='new'?b[1]-a[1]:a[1]-b[1]);
  page=0;render();
 }
