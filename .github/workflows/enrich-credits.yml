@@ -1,0 +1,42 @@
+name: Enrich film credits
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/enrich-credits.yml'
+permissions:
+  contents: write
+concurrency:
+  group: film-credit-enrichment
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and save Wikidata credits
+        shell: bash
+        run: |
+          git config user.name "film-credits-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          checkpoint() {
+            git add credits.json
+            if test -f credits-progress.json; then git add credits-progress.json; fi
+            if ! git diff --cached --quiet; then
+              git commit -m "Checkpoint film credits enrichment"
+              git push origin HEAD:main
+            fi
+          }
+          # Each bounded chunk saves data incrementally; publish every 15 minutes.
+          for chunk in $(seq 1 20); do
+            if python3 enrich.py --minutes 15; then
+              checkpoint
+            else
+              checkpoint
+              exit 1
+            fi
+            if python3 -c 'import json,re; f=json.loads(re.search(r"<script type=\"application/json\" id=\"catalogue\">(.*?)</script>",open("index.html").read(),re.S)[1]); d=set(json.load(open("credits-progress.json"))) if __import__("os").path.exists("credits-progress.json") else set(); c=json.load(open("credits.json")); exit(0 if all(x[6] in d or x[6] in c or not isinstance(x[1],int) for x in f) else 1)'; then
+              break
+            fi
+          done
