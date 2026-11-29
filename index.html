@@ -17,7 +17,8 @@ const titles=films.map(f=>normal(f[0]));
 let creditData={};const credit=f=>creditData[f[6]]||{};
 function creditText(f,k){return (credit(f)[k]||[]).join(', ')}
 function creditStatus(){let n=films.filter(f=>creditText(f,'directors')||creditText(f,'cast')).length;el('creditstatus').textContent='Director/cast coverage: '+n.toLocaleString('en-GB')+' of '+films.length.toLocaleString('en-GB')+' films. Missing credits are unconfirmed.'}
-fetch('credits.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{creditData=d;creditStatus();update()}).catch(()=>{el('creditstatus').textContent='Credit data is not yet available. Other filters still work.'});
+const loadCredits=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+loadCredits('https://raw.githubusercontent.com/paullenz/film/main/credits.json').catch(()=>loadCredits('credits.json')).then(d=>{creditData=d;creditStatus();update()}).catch(()=>{el('creditstatus').textContent='Credit data is not yet available. Other filters still work.'});
 
 const genres=[...new Set(films.flatMap(f=>f[4]))].sort();
 const languages=[...new Set(films.map(f=>f[5]).filter(Boolean))].sort((a,b)=>Number(b==='English')-Number(a==='English')||a.localeCompare(b,'en'));
