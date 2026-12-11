@@ -1,10 +1,10 @@
 <!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Film Index · UK streaming catalogue</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#242923;font:16px/1.5 "Inter",Arial,sans-serif}header{background:#192d26;color:#fcf6df;border-top:7px solid #c7df7d}header>div,main{max-width:1140px;margin:auto;padding:32px clamp(18px,4vw,54px)}header p{margin:0;color:#cedeab;letter-spacing:.12em;font:600 .76rem/1.6 monospace;text-transform:uppercase}h1{font:normal clamp(52px,9vw,92px)/1 Georgia,serif;letter-spacing:-.065em;margin:12px 0 14px}header small{color:#e4e4d4}form{border-bottom:1px solid #aab2a5;padding-bottom:19px}label{display:grid;gap:4px;font-size:.78rem;font-weight:bold}input,select,button{font:inherit;color:inherit;background:#fffef9;border:1px solid #a6ae9e;border-radius:5px;padding:9px;min-height:42px}input[type=search]{font-size:1.15rem;width:100%;padding:13px 16px}#filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}select{min-width:0;width:100%;font-size:.9rem}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}.bar,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0}.bar strong{margin-right:auto}.bar label{display:flex;align-items:center}.bar select{width:auto}article{display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid #d1d4c7}h2{font:normal 1.42rem/1.25 Georgia,serif;margin:0 0 4px}a{color:#275344;text-underline-offset:3px}h2 a{color:#1d3229;text-decoration:none}a:hover,h2 a:hover{text-decoration:underline}article p{font-size:.87rem;color:#505a4e;margin:0}.rating{text-align:right}.rating a{font-weight:700}.providers{color:#3c5d43;font-weight:600}footer{font-size:.85rem;color:#535e53;margin-top:32px}nav{justify-content:center}.empty{padding:24px 0}@media(max-width:750px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:8px}header>div,main{padding-top:22px;padding-bottom:22px}}@media(max-width:460px){.bar strong{width:100%}.rating{max-width:92px}h2{font-size:1.2rem}}
-</style><header><div><p>Netflix &nbsp; / &nbsp; Prime Video</p><h1>Film Index</h1><small>UK streaming catalogue &nbsp;·&nbsp; Partially updated 11 December 2026</small></div></header>
+.film-checkboxes{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}.film-checkboxes label{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:500;min-height:36px;cursor:pointer}.film-checkboxes input{width:19px;height:19px;min-height:19px;margin:0;padding:0;accent-color:#275344}.film-list-panel{margin:18px 0;font-size:.9rem}.film-list-panel p{margin:8px 0}.film-list-panel details{margin-top:10px}.film-list-panel summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.film-list-panel input{width:100%;margin:8px 0;font-size:.85rem}.film-list-panel button{font-size:.9rem}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #739545;outline-offset:3px}[hidden]{display:none!important}</style><header><div><p>Netflix &nbsp; / &nbsp; Prime Video</p><h1>Film Index</h1><small>UK streaming catalogue &nbsp;·&nbsp; Partially updated 11 December 2026</small></div></header>
 <main><form id="form"><label>Search films<input type="search" id="query" placeholder="Enter a film title, director or actor" autocomplete="off"></label><div id="filters">
 <label>Streaming service<select id="service"><option value="">Both catalogues</option><option value="1">Netflix UK</option><option value="2">Prime Video UK</option><option value="3">Available on both</option></select></label>
-<label>Genre<select id="genre"><option value="">All genres</option></select></label><label>Original language<select id="language"><option value="">All languages</option></select></label><label>Release year<select id="year"><option value="">All years</option></select></label><label>Critics’ score<select id="rating"><option value="">Any score</option><option value="90">90% and above</option><option value="80">80% and above</option><option value="60">60% and above</option><option value="0">Any published score</option><option value="-1">Unconfirmed</option></select></label><label>TMDB audience score<select id="tmdbMin" disabled><option value="">Any score</option><option value="9">9 and above</option><option value="8">8 and above</option><option value="7">7 and above</option><option value="6">6 and above</option><option value="0">Any rated film</option></select></label><label>Minimum TMDB votes<select id="tmdbVotes" disabled><option value="">Any number</option><option value="10">10+</option><option value="100">100+</option><option value="500">500+</option><option value="1000">1,000+</option><option value="5000">5,000+</option></select></label><label>Director<input id="director" type="search" placeholder="Any director"></label><label>Cast<input id="cast" type="search" placeholder="Any actor or actress"></label></div></form><p id="creditstatus" aria-live="polite">Loading film credits…</p><p id="tmdbstatus" aria-live="polite">Loading TMDB ratings…</p>
+<label>Genre<select id="genre"><option value="">All genres</option></select></label><label>Original language<select id="language"><option value="">All languages</option></select></label><label>Release year<select id="year"><option value="">All years</option></select></label><label>Critics’ score<select id="rating"><option value="">Any score</option><option value="90">90% and above</option><option value="80">80% and above</option><option value="60">60% and above</option><option value="0">Any published score</option><option value="-1">Unconfirmed</option></select></label><label>TMDB audience score<select id="tmdbMin" disabled><option value="">Any score</option><option value="9">9 and above</option><option value="8">8 and above</option><option value="7">7 and above</option><option value="6">6 and above</option><option value="0">Any rated film</option></select></label><label>Minimum TMDB votes<select id="tmdbVotes" disabled><option value="">Any number</option><option value="10">10+</option><option value="100">100+</option><option value="500">500+</option><option value="1000">1,000+</option><option value="5000">5,000+</option></select></label><label>Director<input id="director" type="search" placeholder="Any director"></label><label>Cast<input id="cast" type="search" placeholder="Any actor or actress"></label><label>Seen status<select id="seen" disabled><option value="">All films</option><option value="unseen">Unseen</option><option value="seen">Seen</option></select></label><label>My rating<select id="my-rating" disabled><option value="">All films</option><option value="high">Highly rated</option><option value="unmarked">Not marked highly rated</option></select></label></div></form><div class="film-list-panel"><p id="liststatus" role="status">Loading your saved film list…</p><button id="retry-list" type="button" hidden>Retry loading list</button><details><summary>Open your list on another device</summary><p>Use this private link to open your saved selections. Anyone with the link can view and edit your list.</p><label>Private list link<input id="private-link" type="text" readonly spellcheck="false"></label><button id="copy-list-link" type="button">Copy private list link</button><span id="linkstatus" role="status"></span></details></div><p id="creditstatus" aria-live="polite">Loading film credits…</p><p id="tmdbstatus" aria-live="polite">Loading TMDB ratings…</p>
 <div class="bar"><strong id="count" aria-live="polite"></strong><label>Sort<select id="sort"><option value="score">Highest rated (RT)</option><option value="tmdb" disabled>Highest rated (TMDB)</option><option value="votes" disabled>Most TMDB votes</option><option value="az">Title A–Z</option><option value="new">Newest first</option><option value="old">Oldest first</option></select></label><button id="clear">Clear filters</button></div>
 <section id="list" aria-label="Film results"></section><nav aria-label="Results pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></nav>
 <footer>Subscription availability from JustWatch UK. Titles link to their UK listings. Percentages show positive Rotten Tomatoes critics’ reviews. Genres come from TMDB and JustWatch UK. Original language uses TMDB records matched by title and year. Credit data uses individually linked sources, primarily Wikidata (CC0), matched by title and year; up to four cast members, using billing ordinals when available. Unconfirmed details are left open. Availability was partially refreshed on 11 December 2026. Listings outside the completed checks retain their 27 November status.<p><a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" width="90"></a><br>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer></main>
@@ -36,12 +36,14 @@ for(const [label,options] of [['Decades',decades.map(start=>start+'s')],['Indivi
  el('year').append(group);
 }
 let matches=[],page=0;const size=40;
-function update(){
+function update(keepPage = false){
  const q=normal(el('query').value),s=+el('service').value,g=el('genre').value,l=el('language').value,period=el('year').value,r=el('rating').value,sort=el('sort').value;
  const firstYear=parseInt(period,10),lastYear=period.endsWith('s')?firstYear+9:firstYear;
- matches=films.filter((f,i)=>(titles[i].includes(q)||normal(creditText(f,'directors')).includes(q)||normal(creditText(f,'cast')).includes(q))&&normal(creditText(f,'directors')).includes(normal(el('director').value))&&normal(creditText(f,'cast')).includes(normal(el('cast').value))&&(!s||(f[3]&s)===s)&&(!g||(g==='?'?!f[4].length:f[4].includes(g)))&&(!l||(l==='?'?!f[5]:f[5]===l))&&(!period||(f[1]>=firstYear&&f[1]<=lastYear))&&(r===''||(r==='-1'?f[2]===null:f[2]!==null&&f[2]>=+r))&&(!el('tmdbMin').value||tmdbScore(f)>=+el('tmdbMin').value)&&(!el('tmdbVotes').value||(tmdb(f)?.votes??0)>=+el('tmdbVotes').value));
+ matches=films.filter((f,i)=>matchesFilmMarks(f)&&(titles[i].includes(q)||normal(creditText(f,'directors')).includes(q)||normal(creditText(f,'cast')).includes(q))&&normal(creditText(f,'directors')).includes(normal(el('director').value))&&normal(creditText(f,'cast')).includes(normal(el('cast').value))&&(!s||(f[3]&s)===s)&&(!g||(g==='?'?!f[4].length:f[4].includes(g)))&&(!l||(l==='?'?!f[5]:f[5]===l))&&(!period||(f[1]>=firstYear&&f[1]<=lastYear))&&(r===''||(r==='-1'?f[2]===null:f[2]!==null&&f[2]>=+r))&&(!el('tmdbMin').value||tmdbScore(f)>=+el('tmdbMin').value)&&(!el('tmdbVotes').value||(tmdb(f)?.votes??0)>=+el('tmdbVotes').value));
  if(sort!=='az')matches.sort((a,b)=>sort==='score'?(b[2]??-1)-(a[2]??-1):sort==='tmdb'?tmdbScore(b)-tmdbScore(a)||(tmdb(b)?.votes??0)-(tmdb(a)?.votes??0):sort==='votes'?(tmdb(b)?.votes??-1)-(tmdb(a)?.votes??-1):sort==='new'?b[1]-a[1]:a[1]-b[1]);
- page=0;render();
+ if(keepPage !== true) page=0;
+ page=Math.min(page,Math.max(0,Math.ceil(matches.length/size)-1));
+ render();
 }
 function node(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
 function render(){
@@ -53,6 +55,7 @@ function render(){
   if(creditText(f,'cast'))node('p','Cast: '+creditText(f,'cast')+(credit(f).ordered?'':' (source order; billing unconfirmed)'),info);
   if(credit(f).source){const p=node('p','',info),a=node('a','Credit source',p);a.href=credit(f).source;}
   node('p',['','Netflix UK','Prime Video UK','Netflix UK + Prime Video UK'][f[3]],info).className='providers';
+  addFilmCheckboxes(f,info);
   const side=node('div','',row);side.className='rating';const score=node('a',f[2]===null?'RT: Not rated':'RT: '+f[2]+'%',side);score.href='https://www.rottentomatoes.com'+f[7];score.target='_blank';score.rel='noopener noreferrer';score.title=f[8]?'Rotten Tomatoes film page':'Search Rotten Tomatoes for this title';
   if(tmdb(f)){const t=tmdb(f),p=node('p','',side),link=node('a',t.votes>0?'TMDB: '+t.rating.toFixed(1)+'/10':'TMDB: Not rated',p);link.href='https://www.themoviedb.org/movie/'+t.id;link.target='_blank';link.rel='noopener noreferrer';if(t.votes>0)node('p',t.votes.toLocaleString('en-GB')+' votes',side);}
  }
@@ -63,5 +66,150 @@ el('form').onsubmit=e=>e.preventDefault();for(const id of ['query','director','c
 document.querySelectorAll('select').forEach(s=>s.onchange=update);
 el('clear').onclick=()=>{el('form').reset();el('sort').selectedIndex=0;update()};
 function move(delta){page+=delta;render();el('count').scrollIntoView({block:'start'})}
+const filmListEndpoint = 'https://horse-game-stats.opal-rat-2323.chatgpt.site/films/marks';
+const filmListKeyName = 'film-index-private-list-v1';
+let filmListKey;
+let filmMarks = {};
+let filmListReady = false;
+let filmListLoading = false;
+let marksVersion = 0;
+const pendingFilms = new Map();
+const failedFilms = new Set();
+
+function filmListStatus(message) {
+  el('liststatus').textContent = message;
+}
+
+function initialiseFilmList() {
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const sharedKey = fragment.get('film-list');
+  if (sharedKey && /^[0-9a-f]{64}$/.test(sharedKey)) filmListKey = sharedKey;
+  try {
+    if (!filmListKey) filmListKey = localStorage.getItem(filmListKeyName);
+  } catch {}
+  if (!filmListKey || !/^[0-9a-f]{64}$/.test(filmListKey)) {
+    filmListKey = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+  try {
+    localStorage.setItem(filmListKeyName, filmListKey);
+    if (sharedKey) history.replaceState(null, '', location.pathname + location.search);
+  } catch {
+    // Preserve access through the URL when this browser cannot remember the key.
+    history.replaceState(null, '', '#film-list=' + filmListKey);
+  }
+  const privateLink = new URL(location.pathname, location.origin);
+  privateLink.hash = 'film-list=' + filmListKey;
+  el('private-link').value = privateLink.href;
+  el('copy-list-link').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(privateLink.href);
+      el('linkstatus').textContent = 'Private link copied.';
+    } catch {
+      el('private-link').focus();
+      el('private-link').select();
+      el('linkstatus').textContent = 'Copy the selected link.';
+    }
+  };
+  el('retry-list').onclick = () => loadFilmList();
+  window.addEventListener('hashchange', () => {
+    const key = new URLSearchParams(location.hash.slice(1)).get('film-list');
+    if (key && key !== filmListKey && /^[0-9a-f]{64}$/.test(key)) location.reload();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') loadFilmList();
+  });
+  window.addEventListener('focus', () => loadFilmList());
+  loadFilmList();
+}
+
+async function filmListRequest(method, body) {
+  const response = await fetch(filmListEndpoint, {
+    method,
+    headers: {'Authorization': 'Bearer ' + filmListKey, ...(body ? {'Content-Type': 'application/json'} : {})},
+    body: body ? JSON.stringify(body) : undefined,
+    cache: 'no-store',
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error('Film list request failed');
+  return response.json();
+}
+
+async function loadFilmList() {
+  if (filmListLoading || pendingFilms.size) return;
+  filmListLoading = true;
+  const version = marksVersion;
+  try {
+    const data = await filmListRequest('GET');
+    if (version !== marksVersion) return;
+    filmMarks = data.marks;
+    failedFilms.clear();
+    filmListReady = true;
+    el('seen').disabled = false;
+    el('my-rating').disabled = false;
+    el('retry-list').hidden = true;
+    filmListStatus('Your film selections are saved online.');
+    update(true);
+  } catch {
+    filmListStatus(filmListReady ? 'Could not refresh your film list. Retry to load the latest choices.' : 'Could not load your film list. Please retry.');
+    el('retry-list').hidden = false;
+  } finally {
+    filmListLoading = false;
+  }
+}
+
+function matchesFilmMarks(film) {
+  const marks = filmMarks[film[6]] || {};
+  const seen = el('seen').value;
+  const rating = el('my-rating').value;
+  return (seen === '' || Boolean(marks.seen) === (seen === 'seen')) &&
+    (rating === '' || Boolean(marks.highly_rated) === (rating === 'high'));
+}
+
+function addFilmCheckboxes(film, parent) {
+  const group = node('div', '', parent);
+  group.className = 'film-checkboxes';
+  for (const [field, text] of [['seen', 'Seen'], ['highly_rated', 'Highly rated']]) {
+    const label = node('label', '', group);
+    const checkbox = node('input', '', label);
+    checkbox.type = 'checkbox';
+    checkbox.id = field + '-' + film[6];
+    const pending = pendingFilms.get(film[6]);
+    checkbox.checked = pending?.field === field ? pending.value : Boolean(filmMarks[film[6]]?.[field]);
+    checkbox.disabled = !filmListReady || pendingFilms.has(film[6]);
+    checkbox.setAttribute('aria-label', text + ' — ' + film[0] + ' (' + film[1] + ')');
+    node('span', text, label);
+    checkbox.onchange = () => saveFilmMark(film[6], field, checkbox.checked, checkbox.id);
+  }
+}
+
+async function saveFilmMark(film, field, value, focusId) {
+  pendingFilms.set(film, {field, value});
+  failedFilms.delete(film);
+  marksVersion++;
+  for (const name of ['seen', 'highly_rated']) el(name + '-' + film).disabled = true;
+  filmListStatus('Saving your selection…');
+  let saved = false;
+  try {
+    filmMarks[film] = await filmListRequest('POST', {film, field, value});
+    saved = true;
+    el('retry-list').hidden = true;
+  } catch {
+    failedFilms.add(film);
+    el('retry-list').hidden = false;
+  } finally {
+    pendingFilms.delete(film);
+    marksVersion++;
+    update(true);
+    el(focusId)?.focus({preventScroll: true});
+    if (failedFilms.size) {
+      filmListStatus('Could not confirm every save. Please retry the checkbox, or reload your list.');
+      el('retry-list').hidden = false;
+    } else if (saved) {
+      filmListStatus(pendingFilms.size ? 'Saving your selections…' : 'Selection saved online.');
+    }
+  }
+}
+
+initialiseFilmList();
 el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);update();
 </script></html>
