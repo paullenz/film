@@ -31,20 +31,22 @@ jobs:
           
           import concurrent.futures
           def page(p,span=None,c=None):
-              for k in range(4):
-                  try:return get(p,c,100,'scoring {tomatoMeter} genres {shortName}',span)
+              for k in range(6):
+                  try:
+                      time.sleep(.85)
+                      return get(p,c,500,'scoring {tomatoMeter} genres {shortName}',span)
                   except Exception as e:
                       print(p,span,str(e)[:300],flush=True)
-                      if k==3:raise
-                      time.sleep(2**k)
+                      if k==5:raise
+                      time.sleep(65 if "429" in str(e) else 2**k)
           def scan(p):
               total=page(p)['totalCount']
-              rows={}
+              rows=json.load(open('review-'+p+'.json'))[1]
               def collect(lo,hi):
                   span=[lo,hi]
                   d=page(p,span)
                   n=d['totalCount']
-                  if n>950 and lo<hi:
+                  if n>8500 and lo<hi:
                       mid=(lo+hi)//2
                       collect(lo,mid)
                       collect(mid+1,hi)
@@ -62,10 +64,11 @@ jobs:
                       d=page(p,span,d['pageInfo']['endCursor'])
                   print(p,span,n,len(seen),len(rows),flush=True)
               try:
-                  for lo,hi in [(2026,2030),(2025,2025),(2024,2024),(2020,2023),(2010,2019),(2000,2009),(1980,1999),(1870,1979)]:collect(lo,hi)
+                  for lo,hi in ([(2018,2019),(1870,2009)] if p=='nfx' else [(2026,2027),(2020,2023),(2010,2019),(1870,2009)]):collect(lo,hi)
+                  print("final",p,len(rows),total)
               finally:
                   json.dump([total,rows],open('review-'+p+'.json','w'))
-          with concurrent.futures.ThreadPoolExecutor(2) as pool:list(pool.map(scan,['nfx','amp']))
+          for p in ['nfx','amp']:scan(p)
       - name: Save data to review branch
         if: always()
         run: |
