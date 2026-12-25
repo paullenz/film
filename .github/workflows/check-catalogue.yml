@@ -14,61 +14,29 @@ jobs:
           persist-credentials: true
       - shell: python
         run: |
-          import json,urllib.request,time,base64,zlib
-          def get(p,cursor=None,first=100,extra='',span=None):
-              query="""query Films($filter: TitleFilter!, $cursor:String, $first:Int!) {
-                popularTitles(country:GB,filter:$filter,after:$cursor,first:$first,sortBy:POPULAR) {
-                  totalCount pageInfo {hasNextPage endCursor}
-                  edges {node { ... on Movie {content(country:GB,language:"en"){title fullPath originalReleaseYear """+extra+"""}}}}
-                }
-              }"""
-              body=dict(query=query,variables=dict(filter=dict(packages=[p],objectTypes=['MOVIE'],monetizationTypes=['FLATRATE']),cursor=cursor,first=first))
-              if span: body['variables']['filter']['releaseYear']={'min':span[0],'max':span[1]}
+          import json,urllib.request,time
+          from pathlib import Path
+          old=json.loads(Path('index.html').read_text().split('id="catalogue">')[1].split('</script>')[0])
+          services=[json.load(open('review-'+p+'.json'))[1] for p in ['nfx','amp']]
+          paths=[f[6] for f in old if any(f[3]&(i+1) and f[6] not in s for i,s in enumerate(services))]
+          print(len(paths))
+          verified={}
+          def check(group):
+              query='query { '+ ' '.join('f%d: urlV2(fullPath:%s) {node {... on Movie {offers(country:GB, platform:WEB, filter:{monetizationTypes:[FLATRATE]}){package{shortName}}}}}'%(i,json.dumps(p)) for i,p in enumerate(group))+' }'
+              body=dict(query=query)
               req=urllib.request.Request('https://apis.justwatch.com/graphql',json.dumps(body).encode(),{'Content-Type':'application/json','User-Agent':'FilmIndex/1.0'})
               with urllib.request.urlopen(req,timeout=25) as r: d=json.load(r)
               if 'errors' in d: raise ValueError(str(d['errors'])[:900])
-              return d['data']['popularTitles']
-          
-          import concurrent.futures
-          def page(p,span=None,c=None):
-              for k in range(6):
-                  try:
-                      time.sleep(.48)
-                      return get(p,c,100,'scoring {tomatoMeter} genres {shortName}',span)
-                  except Exception as e:
-                      print(p,span,str(e)[:300],flush=True)
-                      if k==5:raise
-                      time.sleep(65 if "429" in str(e) else 2**k)
-          def scan(p):
-              total=page(p)['totalCount']
-              rows=json.load(open('review-'+p+'.json'))[1]
-              def collect(lo,hi):
-                  span=[lo,hi]
-                  d=page(p,span)
-                  n=d['totalCount']
-                  if n>1800 and lo<hi:
-                      mid=(lo+hi)//2
-                      collect(lo,mid)
-                      collect(mid+1,hi)
-                      return
-                  seen=set()
-                  while True:
-                      before=len(seen)
-                      for e in d['edges']:
-                          f=e['node']['content']
-                          path=f['fullPath']
-                          rows[path]=[f['title'],f['originalReleaseYear'],(f['scoring'] or {}).get('tomatoMeter'),[g['shortName'] for g in f['genres']]]
-                          seen.add(path)
-                      if len(seen)==before or not d['pageInfo']['hasNextPage'] or len(seen)>=n:break
-                      time.sleep(.12)
-                      d=page(p,span,d['pageInfo']['endCursor'])
-                  print(p,span,n,len(seen),len(rows),flush=True)
-              try:
-                  for lo,hi in ([(2031,2100),(1800,1869)] if p=='nfx' else [(2020,2023),(2010,2014),(2015,2019),(1975,2009),(2031,2100),(1800,1869)]):collect(lo,hi)
-                  print("final",p,len(rows),total)
-              finally:
-                  json.dump([total,rows],open('review-'+p+'.json','w'))
-          for p in ['nfx','amp']:scan(p)
+              for i,p in enumerate(group):
+                  node=(d['data']['f'+str(i)] or {}).get('node') or {}
+                  if 'offers' in node:verified[p]=sorted(set(x['package']['shortName'] for x in node['offers']))
+          try:
+              for i in range(0,len(paths),12):
+                  check(paths[i:i+12])
+                  time.sleep(.65)
+          finally:
+              print('checked',len(verified))
+              json.dump(verified,open('review-offers.json','w'))
       - name: Save data to review branch
         if: always()
         run: |
