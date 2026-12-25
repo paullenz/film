@@ -2,7 +2,6 @@ name: Check UK catalogue
 on:
   push:
     branches: [catalogue-2026-12-25]
-    paths: [.github/workflows/check-catalogue.yml]
 permissions:
   contents: read
 jobs:
@@ -31,3 +30,4 @@ jobs:
           for p in ['nfx','amp']:
               print(get(p,first=2))
           print(get('nfx',first=1,extra='scoring {tomatoMeter} genres {shortName}'))
+          
