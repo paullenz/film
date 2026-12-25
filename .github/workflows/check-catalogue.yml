@@ -1,0 +1,75 @@
+name: Check UK catalogue
+on:
+  push:
+    branches: [catalogue-2026-12-25]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - shell: python
+        run: |
+          import json,urllib.request,time,base64,zlib
+          def get(p,cursor=None,first=100,extra='',span=None):
+              query="""query Films($filter: TitleFilter!, $cursor:String, $first:Int!) {
+                popularTitles(country:GB,filter:$filter,after:$cursor,first:$first,sortBy:POPULAR) {
+                  totalCount pageInfo {hasNextPage endCursor}
+                  edges {node { ... on Movie {content(country:GB,language:"en"){title fullPath originalReleaseYear """+extra+"""}}}}
+                }
+              }"""
+              body=dict(query=query,variables=dict(filter=dict(packages=[p],objectTypes=['MOVIE'],monetizationTypes=['FLATRATE']),cursor=cursor,first=first))
+              if span: body['variables']['filter']['releaseYear']={'min':span[0],'max':span[1]}
+              req=urllib.request.Request('https://apis.justwatch.com/graphql',json.dumps(body).encode(),{'Content-Type':'application/json','User-Agent':'FilmIndex/1.0'})
+              with urllib.request.urlopen(req,timeout=25) as r: d=json.load(r)
+              if 'errors' in d: raise ValueError(str(d['errors'])[:900])
+              return d['data']['popularTitles']
+          
+          import concurrent.futures
+          def page(p,span=None,c=None):
+              for k in range(4):
+                  try:return get(p,c,100,'scoring {tomatoMeter} genres {shortName}',span)
+                  except Exception as e:
+                      print(p,span,str(e)[:300],flush=True)
+                      if k==3:raise
+                      time.sleep(2**k)
+          def scan(p):
+              total=page(p)['totalCount']
+              rows={}
+              def collect(lo,hi):
+                  span=[lo,hi]
+                  d=page(p,span)
+                  n=d['totalCount']
+                  if n>950 and lo<hi:
+                      mid=(lo+hi)//2
+                      collect(lo,mid)
+                      collect(mid+1,hi)
+                      return
+                  seen=set()
+                  while True:
+                      before=len(seen)
+                      for e in d['edges']:
+                          f=e['node']['content']
+                          path=f['fullPath']
+                          rows[path]=[f['title'],f['originalReleaseYear'],(f['scoring'] or {}).get('tomatoMeter'),[g['shortName'] for g in f['genres']]]
+                          seen.add(path)
+                      if len(seen)==before or not d['pageInfo']['hasNextPage'] or len(seen)>=n:break
+                      time.sleep(.12)
+                      d=page(p,span,d['pageInfo']['endCursor'])
+                  print(p,span,n,len(seen),len(rows),flush=True)
+              try:
+                  for lo,hi in [(2026,2030),(2025,2025),(2024,2024),(2020,2023),(2010,2019),(2000,2009),(1980,1999),(1870,1979)]:collect(lo,hi)
+              finally:
+                  json.dump([total,rows],open('review-'+p+'.json','w'))
+          with concurrent.futures.ThreadPoolExecutor(2) as pool:list(pool.map(scan,['nfx','amp']))
+      - name: Save data to review branch
+        if: always()
+        run: |
+          git config user.name "film-catalogue"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review-*.json
+          git commit -m "Save UK catalogue for validation" && git push origin HEAD:catalogue-2026-12-25
