@@ -31,7 +31,7 @@ jobs:
           
           p='mbi'
           extra='credits {role name}'
-          for field in ['originalLanguage','originalLanguages','']:
+          for field in ['']:
               try:
                   get(p,first=1,extra=extra+' '+field)
                   extra+=' '+field
@@ -44,7 +44,7 @@ jobs:
               d=get(p,c,first=50,extra=extra)
               for e in d['edges']:
                   f=e['node']['content']
-                  data[f['fullPath']]=[f.get('originalLanguage') or f.get('originalLanguages'),[[x['role'],x['name']] for x in (f.get('credits') or []) if x['role'] in ['DIRECTOR','ACTOR']][:25]]
+                  data[f['fullPath']]=[f.get('originalLanguage') or f.get('originalLanguages'),[[x['role'],x['name']] for x in (f.get('credits') or []) if x['role'] in ['DIRECTOR','ACTOR']]]
               if not d['pageInfo']['hasNextPage'] or len(data)>=d['totalCount']: break
               c=d['pageInfo']['endCursor']
           json.dump(data,open('review-credits.json','w'))
