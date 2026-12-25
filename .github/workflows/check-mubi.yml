@@ -19,7 +19,7 @@ jobs:
               query="""query Films($filter: TitleFilter!, $cursor:String, $first:Int!) {
                 popularTitles(country:GB,filter:$filter,after:$cursor,first:$first,sortBy:POPULAR) {
                   totalCount pageInfo {hasNextPage endCursor}
-                  edges {node { ... on Movie {offers(country:GB,platform:WEB,filter:{monetizationTypes:[FLATRATE]}) {package {clearName shortName}} content(country:GB,language:"en"){title fullPath originalReleaseYear """+extra+"""}}}}
+                  edges {node { ... on Movie {content(country:GB,language:"en"){title fullPath originalReleaseYear """+extra+"""}}}}
                 }
               }"""
               body=dict(query=query,variables=dict(filter=dict(packages=[p],objectTypes=['MOVIE'],monetizationTypes=['FLATRATE']),cursor=cursor,first=first))
@@ -29,50 +29,25 @@ jobs:
               if 'errors' in d: raise ValueError(str(d['errors'])[:900])
               return d['data']['popularTitles']
           
-          import concurrent.futures
-          def page(p,span=None,c=None):
-              for k in range(6):
-                  try:
-                      time.sleep(.48)
-                      return get(p,c,100,'scoring {tomatoMeter} genres {shortName}',span)
-                  except Exception as e:
-                      print(p,span,str(e)[:300],flush=True)
-                      if k==5 or isinstance(e,ValueError):raise
-                      time.sleep(65 if "429" in str(e) else 2**k)
-          def scan(p):
-              total=page(p)['totalCount']
-              rows={}
-              def collect(lo,hi):
-                  span=None
-                  d=page(p,span)
-                  n=d['totalCount']
-                  if n>1800: raise ValueError('unexpected provider')
-                  seen=set()
-                  while True:
-                      before=len(seen)
-                      for e in d['edges']:
-                          f=e['node']['content']
-                          path=f['fullPath']
-                          rows[path]=[f['title'],f['originalReleaseYear'],(f['scoring'] or {}).get('tomatoMeter'),[g['shortName'] for g in f['genres']]]
-                          seen.add(path)
-                      if len(seen)==before or not d['pageInfo']['hasNextPage'] or len(seen)>=n:break
-                      time.sleep(.12)
-                      d=page(p,span,d['pageInfo']['endCursor'])
-                  print(p,span,n,len(seen),len(rows),flush=True)
+          p='mbi'
+          extra='credits {role name}'
+          for field in ['originalLanguage','originalLanguages','']:
               try:
-                  collect(0,0)
-                  print("final",p,len(rows),total)
-              finally:
-                  json.dump([total,rows],open('review-'+p+'.json','w'))
-          for p in ['mbi','mub','mubi']:
-              try:
-                  d=get(p,first=3)
-                  print(p,d['totalCount'],flush=True)
-                  if 300<d['totalCount']<650 and any(x['package']['clearName'].lower()=='mubi' and x['package']['shortName']==p for x in d['edges'][0]['node']['offers']):
-                      scan(p)
-                      break
-              except Exception as e: print(str(e)[:200])
-          else: raise ValueError('MUBI UK not identified')
+                  get(p,first=1,extra=extra+' '+field)
+                  extra+=' '+field
+                  break
+              except Exception as e:print(str(e)[:200])
+          data={}
+          c=None
+          while True:
+              time.sleep(1)
+              d=get(p,c,first=50,extra=extra)
+              for e in d['edges']:
+                  f=e['node']['content']
+                  data[f['fullPath']]=[f.get('originalLanguage') or f.get('originalLanguages'),[[x['role'],x['name']] for x in (f.get('credits') or []) if x['role'] in ['DIRECTOR','ACTOR']][:25]]
+              if not d['pageInfo']['hasNextPage'] or len(data)>=d['totalCount']: break
+              c=d['pageInfo']['endCursor']
+          json.dump(data,open('review-credits.json','w'))
       - name: Save data to review branch
         if: always()
         run: |
