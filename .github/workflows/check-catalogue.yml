@@ -46,7 +46,7 @@ jobs:
                   span=[lo,hi]
                   d=page(p,span)
                   n=d['totalCount']
-                  if n>4900 and lo<hi:
+                  if n>1800 and lo<hi:
                       mid=(lo+hi)//2
                       collect(lo,mid)
                       collect(mid+1,hi)
@@ -64,7 +64,7 @@ jobs:
                       d=page(p,span,d['pageInfo']['endCursor'])
                   print(p,span,n,len(seen),len(rows),flush=True)
               try:
-                  for lo,hi in ([(2018,2019),(1870,2009)] if p=='nfx' else [(2026,2027),(2020,2023),(2010,2019),(1870,2009)]):collect(lo,hi)
+                  for lo,hi in ([(2031,2100),(1800,1869)] if p=='nfx' else [(2020,2023),(2010,2014),(2015,2019),(1975,2009),(2031,2100),(1800,1869)]):collect(lo,hi)
                   print("final",p,len(rows),total)
               finally:
                   json.dump([total,rows],open('review-'+p+'.json','w'))
