@@ -26,9 +26,9 @@ jobs:
               body=dict(query=query)
               req=urllib.request.Request('https://apis.justwatch.com/graphql',json.dumps(body).encode(),{'Content-Type':'application/json','User-Agent':'FilmIndex/1.0'})
               with urllib.request.urlopen(req,timeout=25) as r: d=json.load(r)
-              if 'errors' in d: raise ValueError(str(d['errors'])[:900])
+              if any(e.get('extensions',{}).get('code')!='NOT_FOUND' for e in d.get('errors',[])): raise ValueError(str(d['errors'])[:900])
               for i,p in enumerate(group):
-                  node=(d['data']['f'+str(i)] or {}).get('node') or {}
+                  node=((d.get('data') or {}).get('f'+str(i)) or {}).get('node') or {}
                   if 'offers' in node:verified[p]=sorted(set(x['package']['shortName'] for x in node['offers']))
           try:
               for i in range(0,len(paths),12):
